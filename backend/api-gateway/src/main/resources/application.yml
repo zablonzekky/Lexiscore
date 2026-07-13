@@ -1,0 +1,65 @@
+server:
+  port: 8080
+
+app:
+  cors:
+    # Comma-separated list — override per deployment with the ADVOCATE_SITE_ORIGINS env var,
+    # e.g. https://www.smithandpartners.co.ke,http://localhost:4200
+    allowed-origins: ${ADVOCATE_SITE_ORIGINS:http://localhost:4200}
+
+spring:
+  application:
+    name: api-gateway
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: false
+      routes:
+        - id: portfolio-service
+          uri: lb://portfolio-service
+          predicates:
+            - Path=/api/portfolio/**
+          filters:
+            - name: RequestRateLimiter
+              args:
+                redis-rate-limiter.replenishRate: 10
+                redis-rate-limiter.burstCapacity: 20
+
+        - id: blog-service
+          uri: lb://blog-service
+          predicates:
+            - Path=/api/blog/**
+          filters:
+            - name: RequestRateLimiter
+              args:
+                redis-rate-limiter.replenishRate: 10
+                redis-rate-limiter.burstCapacity: 20
+
+        - id: contact-service
+          uri: lb://contact-service
+          predicates:
+            - Path=/api/contact/**
+          filters:
+            # Contact intake is more sensitive to abuse/spam bots, so it gets a tighter limit.
+            - name: RequestRateLimiter
+              args:
+                redis-rate-limiter.replenishRate: 2
+                redis-rate-limiter.burstCapacity: 5
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway

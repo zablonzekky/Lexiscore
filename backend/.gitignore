@@ -1,0 +1,51 @@
+### === Maven build output (all modules: api-gateway, blog-service, contact-service, discovery-server, portfolio-service) ===
+**/target/
+
+.mvn/wrapper/maven-wrapper.jar
+!.mvn/wrapper/maven-wrapper.jar
+.mvn/wrapper/maven-wrapper.properties
+
+### === IDE ===
+.idea/
+*.iws
+*.iml
+*.ipr
+.vscode/
+.classpath
+.project
+.settings/
+bin/
+out/
+
+### === Logs ===
+*.log
+logs/
+spring.log
+
+### === H2 database files (local dev only) ===
+*.mv.db
+*.trace.db
+*.lock.db
+
+### === Local config overrides / secrets ===
+**/application-local.yml
+**/application-local.properties
+**/application-secrets.yml
+.env
+.env.*
+
+### === OS-specific ===
+.DS_Store
+Thumbs.db
+
+### === Misc build artifacts ===
+*.class
+*.jar
+*.war
+!.mvn/wrapper/maven-wrapper.jar
+*.zip
+*.tar.gz
+
+### === Test / coverage output ===
+/test-output/
+/coverage/
